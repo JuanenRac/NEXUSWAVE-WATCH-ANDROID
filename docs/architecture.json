@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    "Phone app"
+  ],
+  "repository": "NEXUSWAVE-WATCH-ANDROID",
+  "modules": [
+    "Alert inbox",
+    "Watch screen"
+  ],
+  "outputs": [
+    "Wearer"
+  ]
+}
