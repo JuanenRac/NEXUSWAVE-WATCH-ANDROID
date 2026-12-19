@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "es.electrohobby3d.nexuswave.watch"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     defaultConfig {
         // The Data Layer only joins apps with the same application identifier and signature.
         applicationId = "es.electrohobby3d.nexuswave"
@@ -24,7 +26,7 @@ android {
 
 dependencies {
     implementation(project(":"))
-    implementation(platform("androidx.compose:compose-bom:2026.09.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.wear.compose:compose-foundation:1.5.0")
