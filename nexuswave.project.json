@@ -12,6 +12,8 @@
   ],
   "deployment_target": "Wear OS 3 or newer",
   "maturity": "scaffolding",
+  "evidence": "none",
+  "hardware_bound": false,
   "family": "Clients",
   "parent": "NEXUSWAVE-ANDROID",
   "native_version": "0.0.1",
