@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "es.electrohobby3d.nexuswave.watch"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     defaultConfig {
         // The Data Layer only joins apps with the same application identifier and signature.
         applicationId = "es.electrohobby3d.nexuswave"
