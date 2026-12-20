@@ -1,4 +1,4 @@
-// NEXUSWAVE-WATCH-ANDROID - the Wear OS app. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// NEXUSWAVE-WATCH-ANDROID - the Wear OS app. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")

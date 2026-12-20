@@ -1,5 +1,5 @@
 // NEXUSWAVE-WATCH-ANDROID - the Kotlin core of the watch client, without Android, testable on any computer with a JDK.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 plugins {
     kotlin("jvm") version "2.5.0"
     id("com.android.application") version "9.5.3" apply false
