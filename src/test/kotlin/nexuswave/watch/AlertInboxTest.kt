@@ -78,11 +78,19 @@ class AlertInboxTest {
     }
 
     @Test
-    fun limitOfOneKeepsOnlyTheNewest() {
+    fun limitOfOneKeepsTheNewestAmongEqualAlerts() {
+        val inbox = AlertInbox(limit = 1)
+        inbox.receive(Alert("a", "one", critical = false))
+        inbox.receive(Alert("b", "two", critical = false))
+        assertEquals(listOf("b"), inbox.list().map { it.id })
+    }
+
+    @Test
+    fun aFullInboxOfCriticalAlertsDropsALaterNonCriticalOne() {
         val inbox = AlertInbox(limit = 1)
         inbox.receive(Alert("a", "one", critical = true))
         inbox.receive(Alert("b", "two", critical = false))
-        assertEquals(listOf("b"), inbox.list().map { it.id })
+        assertEquals(listOf("a"), inbox.list().map { it.id })
     }
 
     @Test
