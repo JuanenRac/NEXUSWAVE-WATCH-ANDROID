@@ -39,6 +39,14 @@ NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, u
 
 Ein minimaler Begleiter der Android-App: Zustand und Alarme am Handgelenk. Heute gibt es einen Meldungseingang und einen ersten Bildschirm; auf einer Uhr lief er noch nie.
 
+## Bildschirmfotos
+
+<p align="center">
+  <img src="docs/screenshots/watch-app.png" alt="Die App in einem Emulator, nicht auf einem echten Gerät. Ein erster Bildschirm ohne Daten." width="35%">
+</p>
+
+<p align="center"><em>Die App in einem Emulator, nicht auf einem echten Gerät. Ein erster Bildschirm ohne Daten.</em></p>
+
 ## Projektstatus
 
 🟢 Fertig und geprüft · 🟡 Funktioniert mit bekannten Grenzen · 🟠 Teilweise oder ungeprüft · 🔴 Nicht vorhanden

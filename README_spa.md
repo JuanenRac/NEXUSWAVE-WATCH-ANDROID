@@ -39,6 +39,14 @@ NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para ge
 
 Un acompañante mínimo de la app Android: el estado y las alarmas en la muñeca. Hoy guarda una bandeja de avisos y muestra una primera pantalla; nunca ha funcionado en un reloj.
 
+## Capturas de pantalla
+
+<p align="center">
+  <img src="docs/screenshots/watch-app.png" alt="La aplicación en un emulador, no en un aparato real. Es una primera pantalla sin datos." width="35%">
+</p>
+
+<p align="center"><em>La aplicación en un emulador, no en un aparato real. Es una primera pantalla sin datos.</em></p>
+
 ## Estado del proyecto
 
 🟢 Hecho y verificado · 🟡 Funciona, con límites conocidos · 🟠 Hecho en parte o sin verificar · 🔴 Sin hacer

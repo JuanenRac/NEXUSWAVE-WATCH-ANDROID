@@ -39,6 +39,14 @@ NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per gene
 
 Un compagno minimale dell'app Android: stato e allarmi al polso. Oggi conserva una casella di avvisi e mostra una prima schermata; non ha mai funzionato su un orologio.
 
+## Schermate
+
+<p align="center">
+  <img src="docs/screenshots/watch-app.png" alt="L'app su un emulatore, non su un dispositivo reale. È una prima schermata senza dati." width="35%">
+</p>
+
+<p align="center"><em>L'app su un emulatore, non su un dispositivo reale. È una prima schermata senza dati.</em></p>
+
 ## Stato del progetto
 
 🟢 Fatto e verificato · 🟡 Funziona con limiti noti · 🟠 Parziale o non verificato · 🔴 Non fatto

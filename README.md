@@ -39,6 +39,14 @@ NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, proc
 
 A minimal companion of the Android app: the state and the alarms on the wrist. Today it keeps an inbox of alerts and shows a first screen; it has never run on a watch.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/watch-app.png" alt="The app running on an emulator, not on a real device. It is a first screen with no data." width="35%">
+</p>
+
+<p align="center"><em>The app running on an emulator, not on a real device. It is a first screen with no data.</em></p>
+
 ## Project status
 
 🟢 Done and verified · 🟡 Works, with known limits · 🟠 Partly done or not verified yet · 🔴 Not done
