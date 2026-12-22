@@ -39,6 +39,14 @@ O NEXUSWAVE é uma plataforma modular de nós, subsistemas e ferramentas para ge
 
 Um companheiro mínimo da aplicação Android: estado e alarmes no pulso. Hoje guarda uma caixa de avisos e mostra um primeiro ecrã; nunca correu num relógio.
 
+## Capturas de ecrã
+
+<p align="center">
+  <img src="docs/screenshots/watch-app.png" alt="A aplicação num emulador, não num aparelho real. É um primeiro ecrã sem dados." width="35%">
+</p>
+
+<p align="center"><em>A aplicação num emulador, não num aparelho real. É um primeiro ecrã sem dados.</em></p>
+
 ## Estado do projeto
 
 🟢 Feito e verificado · 🟡 Funciona, com limites conhecidos · 🟠 Feito em parte ou por verificar · 🔴 Por fazer
