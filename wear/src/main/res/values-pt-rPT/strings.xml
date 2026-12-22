@@ -28,4 +28,5 @@
     <string name="no_data">Ainda não há dados de nós.</string>
     <string name="nodes_online">Nós em linha: %1$d/%2$d</string>
     <string name="node_offline">%1$s desligado</string>
+    <string name="from_phone">Sessão enviada pelo telemóvel</string>
 </resources>

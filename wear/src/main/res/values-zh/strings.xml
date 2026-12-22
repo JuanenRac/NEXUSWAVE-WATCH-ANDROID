@@ -28,4 +28,5 @@
     <string name="no_data">暂无节点数据。</string>
     <string name="nodes_online">在线节点：%1$d/%2$d</string>
     <string name="node_offline">%1$s 离线</string>
+    <string name="from_phone">来自手机的会话</string>
 </resources>

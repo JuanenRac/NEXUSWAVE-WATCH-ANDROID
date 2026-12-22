@@ -28,4 +28,5 @@
     <string name="no_data">Noch keine Knotendaten.</string>
     <string name="nodes_online">Knoten online: %1$d/%2$d</string>
     <string name="node_offline">%1$s offline</string>
+    <string name="from_phone">Sitzung vom Telefon</string>
 </resources>
