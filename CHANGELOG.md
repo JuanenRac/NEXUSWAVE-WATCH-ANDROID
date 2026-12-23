@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- The watch connects to an installed NEXUSWAVE-SERVER (HTTPS, port 18543 by default) and shows the nodes online, the offline ones as alerts and the audio levels of the chain, read only. It signs in with a user and password, with the one-time code when the account has a second factor, or with the read token.
+- The certificate of the server is pinned by its SHA-256 fingerprint, which the watch shows for comparison before anything is sent. The token is stored only encrypted with a key of the Android Keystore; the password and the code are not stored.
+- The new texts are in the eight languages.
+
 - Screenshots in the eight READMEs, taken from the running software (`docs/screenshots/`); the captions say where the data comes from. The `Screenshots` workflow of NEXUSWAVE-DOCS takes them again.
 
 - Tests of the alert inbox cover the empty inbox, overflow order with and without critical alerts, a repeated id (content, position, becoming critical), the limits of zero and one, freeing a slot and ordering.
