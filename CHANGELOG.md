@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS. The picture is taken again on the emulator, and the architecture figure is redrawn.
+
 ### Added
 
 - Take the session of the phone application: it is kept encrypted with the Android Keystore and erased when the phone signs out. Signing out on the watch does not end the session of the phone. Eight languages and tests. Not tried on real devices.

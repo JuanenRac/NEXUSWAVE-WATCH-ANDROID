@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Ponto da situação:** a versão 0.0.1 é um esqueleto. O que existe é uma estrutura mínima com os seus testes; as funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.
+**Ponto da situação:** versão 0.0.1. Para além do esqueleto, há umas primeiras peças que funcionam, experimentadas apenas com testes automáticos num PC; as restantes funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.
 
 ## Resumo
 
 O NEXUSWAVE é uma plataforma modular de nós, subsistemas e ferramentas para gerar, processar, distribuir, supervisionar e controlar a radiodifusão FM analógica. Trabalha com MPX em banda base; não gera nem amplifica RF.
 
-Um companheiro mínimo da aplicação Android: estado e alarmes no pulso. Hoje guarda uma caixa de avisos e mostra um primeiro ecrã; nunca correu num relógio.
+Um companheiro mínimo da aplicação Android: o estado e os alarmes no pulso. Hoje liga-se por HTTPS a um NEXUSWAVE-SERVER instalado, com uma impressão digital de certificado que a pessoa confirma, e mostra, apenas para leitura, os nós ligados, os desligados como avisos e os níveis de áudio da cadeia. Inicia sessão com utilizador e palavra-passe (com o código de utilização única quando pedido) ou com um token de acesso, ou recebe a sessão passada pela aplicação do telemóvel. Nunca funcionou num relógio.
 
 ## Capturas de ecrã
 
@@ -53,8 +53,8 @@ Um companheiro mínimo da aplicação Android: estado e alarmes no pulso. Hoje g
 
 | Área | Estado | O que significa aqui |
 |---|---|---|
-| Software | 🟠 | Esqueleto mínimo; as funções previstas não estão escritas. |
-| Testes | 🟠 | Os testes cobrem apenas o esqueleto. |
+| Software | 🟠 | Escrito em parte: existem as primeiras peças; as restantes funções previstas não estão escritas. |
+| Testes | 🟠 | Testes automáticos num PC com dados inventados; sem equipamento real. |
 | Hardware | 🔴 | Nada correu em hardware real. |
 | Documentação | 🟠 | Oito README e primeiras notas; crescerá com o código. |
 
