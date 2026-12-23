@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils pour générer, traiter, distribuer, surveiller et contrôler la radiodiffusion FM analogique. Elle travaille en MPX bande de base ; elle ne génère ni n'amplifie de RF.
 
-Un compagnon minimal de l'application Android : état et alarmes au poignet. Aujourd'hui, il se connecte en HTTPS à un NEXUSWAVE-SERVER installé, avec une empreinte de certificat que la personne confirme, et montre en lecture seule les nœuds en ligne, les nœuds hors ligne comme alertes et les niveaux audio de la chaîne. Il se connecte avec un utilisateur et un mot de passe (avec le code à usage unique si demandé) ou un jeton d'accès, ou reprend la session transmise par l'application du téléphone. Il n'a jamais tourné sur une montre.
+Un compagnon minimal de l'application Android : état et alarmes au poignet. Aujourd'hui, il se connecte en HTTPS à un NEXUSWAVE-SERVER installé, avec une empreinte de certificat que la personne confirme. Il montre les nœuds en ligne, ceux hors ligne comme avis, les niveaux audio et les noms RDS, les alarmes actives et les chaînes principale et de secours ; un opérateur, un technicien ou un administrateur peut acquitter une alarme après confirmation. Il n'envoie aucun ordre à un nœud ni à une chaîne. Il se connecte avec un utilisateur et un mot de passe (avec le code à usage unique si demandé) ou un jeton d'accès, ou reprend la session transmise par l'application du téléphone. Il n'a jamais tourné sur une montre.
 
 ## Captures d'écran
 

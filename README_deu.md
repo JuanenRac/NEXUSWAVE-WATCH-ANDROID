@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Ein minimaler Begleiter der Android-App: Zustand und Alarme am Handgelenk. Heute verbindet er sich über HTTPS mit einem installierten NEXUSWAVE-SERVER, mit einem Zertifikat-Fingerabdruck, den die Person bestätigt, und zeigt nur lesend die erreichbaren Knoten, die nicht erreichbaren als Meldungen und die Audiopegel der Kette. Er meldet sich mit Benutzer und Passwort (mit Einmalcode, falls verlangt) oder einem Zugriffstoken an oder übernimmt die von der Telefon-App übergebene Sitzung. Auf einer Uhr lief er noch nie.
+Ein minimaler Begleiter der Android-App: Zustand und Alarme am Handgelenk. Heute verbindet er sich über HTTPS mit einem installierten NEXUSWAVE-SERVER, mit einem Zertifikat-Fingerabdruck, den die Person bestätigt. Er zeigt die erreichbaren Knoten, die nicht erreichbaren als Meldungen, die Audiopegel und RDS-Namen, die aktiven Alarme sowie die Haupt- und Reservekette; Bediener, Techniker oder Administrator können einen Alarm nach einer Bestätigung quittieren. Er sendet keine Befehle an Knoten oder Ketten. Er meldet sich mit Benutzer und Passwort (mit Einmalcode, falls verlangt) oder einem Zugriffstoken an oder übernimmt die von der Telefon-App übergebene Sitzung. Auf einer Uhr lief er noch nie.
 
 ## Bildschirmfotos
 
