@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.0.1] - Alarms, chains, RDS and themes on the watch
+
+- Repository skeleton: manifest, documentation in eight languages, shared checks and CI.
+- State and alarms on a Wear OS watch: first minimal structure with its tests.
+
 ### Added
 
 - Active alarms of the server with their title in the eight languages (the catalogue of NEXUSWAVE-CORE). Operators, technicians and administrators can acknowledge one, after a confirmation; an observer, and whoever reads with the read token, only sees them.
@@ -25,8 +30,3 @@
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - The shared validator requires `evidence` and `hardware_bound` in the project manifest.
 - The workflows use the newer pinned versions of the actions they call.
-
-## [0.0.1]
-
-- Repository skeleton: manifest, documentation in eight languages, shared checks and CI.
-- State and alarms on a Wear OS watch: first minimal structure with its tests.
