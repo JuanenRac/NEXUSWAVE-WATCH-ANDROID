@@ -50,6 +50,13 @@ internal class Store(context: Context) : HandoffStore {
 
     fun forget() = emptied().apply()
 
+    // Apart from the rest, so that changing the server does not change the colours.
+    private val look = context.getSharedPreferences("look", Context.MODE_PRIVATE)
+
+    var theme: String
+        get() = look.getString("theme", "").orEmpty()
+        set(value) = look.edit().putString("theme", value).apply()
+
     fun token(): String? {
         val text = preferences.getString("token", null) ?: return null
         return runCatching { Sealer(keystoreKey()).open(Base64.decode(text, Base64.NO_WRAP), bound(address, fingerprint)) }.getOrNull()
@@ -58,14 +65,17 @@ internal class Store(context: Context) : HandoffStore {
     private fun encrypted(token: String, address: String, fingerprint: String): String? =
         runCatching { Base64.encodeToString(Sealer(keystoreKey()).seal(token, bound(address, fingerprint)), Base64.NO_WRAP) }.getOrNull()
 
-    /** A sign-in made on the watch itself. */
-    fun keep(token: String) {
+    /** Whether the token is the session of an account, and not the read token of the server. */
+    val isAccount: Boolean get() = preferences.getBoolean("account", false) || phoneIssued != null
+
+    /** A sign-in made on the watch itself; [account] is false for a read token. */
+    fun keep(token: String, account: Boolean) {
         // Without a working Keystore the token is not stored at all: it then lasts as long as the application.
         val text = encrypted(token, address, fingerprint)
-        preferences.edit().remove("from_phone").apply { if (text == null) remove("token") else putString("token", text) }.apply()
+        preferences.edit().remove("from_phone").putBoolean("account", account).apply { if (text == null) remove("token") else putString("token", text) }.apply()
     }
 
-    fun drop() = preferences.edit().remove("token").remove("from_phone").apply()
+    fun drop() = preferences.edit().remove("token").remove("account").remove("from_phone").apply()
 
     override val revokedAt: Long get() = preferences.getLong("revoked_at", 0)
 

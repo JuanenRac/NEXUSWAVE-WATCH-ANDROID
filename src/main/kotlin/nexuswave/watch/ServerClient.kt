@@ -7,12 +7,23 @@ import org.json.JSONException
 import org.json.JSONObject
 
 /** The level of the audio of one node. */
-data class Level(val node: String, val dbfs: Double)
+data class Level(val node: String, val dbfs: Double, val pi: String = "", val ps: String = "")
 
-/** What the watch shows: nothing of it can change anything on the server. A node that is offline is an alert. */
-data class Summary(val online: Int, val total: Int, val levels: List<Level>, val simulated: Boolean, val alerts: List<Alert>)
+/**
+ * What the watch shows. A node that is offline is an alert. [alarms] and [chains] are null when the server does not give
+ * them, as one older than those routes does not.
+ */
+data class Summary(
+    val online: Int,
+    val total: Int,
+    val levels: List<Level>,
+    val simulated: Boolean,
+    val alerts: List<Alert>,
+    val alarms: List<Alarm>? = null,
+    val chains: List<ChainState>? = null,
+)
 
-/** Signs in and reads. The only requests that are not reads are signing in and out. */
+/** Signs in and reads. Besides signing in and out, the only request that changes anything acknowledges an alarm. */
 class ServerClient(private val transport: Transport) {
     /**
      * With a [user], signs in with the password and, when the account asks for it, the one-time [code], and answers the
@@ -43,7 +54,28 @@ class ServerClient(private val transport: Transport) {
         if (nodes.status != 200) return@attempt Outcome.Failed(problemOf(nodes.status))
         val chain = transport.send("GET", "/api/v1/chain", token, null)
         if (chain.status != 200) return@attempt Outcome.Failed(problemOf(chain.status))
-        summaryOf(nodes.body, chain.body)?.let { Outcome.Ok(it) } ?: Outcome.Failed(Problem.NOT_THIS_SERVER)
+        val summary = summaryOf(nodes.body, chain.body) ?: return@attempt Outcome.Failed(Problem.NOT_THIS_SERVER)
+        val alarms = transport.send("GET", "/api/v1/alarms", token, null).takeIf { it.status == 200 }?.let { alarmsOf(it.body) }
+        val chains = transport.send("GET", "/api/v1/redundancy", token, null).takeIf { it.status == 200 }?.let { chainsOf(it.body) }
+        Outcome.Ok(summary.copy(alarms = alarms, chains = chains))
+    }
+
+    /** The role of the account of a session; null when it cannot be told. Not to be asked with a read token. */
+    fun role(token: String): String? = (attempt {
+        val answer = transport.send("GET", "/api/v1/me", token, null)
+        val role = json(answer.body)?.optString("role").orEmpty()
+        if (answer.status == 200 && role.isNotEmpty()) Outcome.Ok(role) else Outcome.Failed(Problem.NOT_THIS_SERVER)
+    } as? Outcome.Ok)?.value
+
+    /** Says that an alarm has been seen; it stays active until its sender clears it. Called only after a confirmation. */
+    fun acknowledge(token: String, alarm: Alarm): Outcome<Unit> = attempt {
+        val body = JSONObject().put("node_id", alarm.node).put("code", alarm.code)
+        val answer = transport.send("POST", "/api/v1/alarms/acknowledge", token, body.toString())
+        when (answer.status) {
+            200 -> Outcome.Ok(Unit)
+            404 -> Outcome.Failed(Problem.ALARM_GONE)
+            else -> Outcome.Failed(problemOf(answer.status))
+        }
     }
 
     /** Ends the session on the server. A read token has no session, and a failure changes nothing here. */
@@ -78,6 +110,9 @@ fun summaryOf(nodesBody: String, chainBody: String): Summary? {
     }
     val levels = (0 until measured.length()).mapNotNull { measured.optJSONObject(it) }
         .filter { !it.optDouble("level_dbfs").isNaN() }
-        .map { Level(it.optString("node_id"), it.optDouble("level_dbfs")) }
+        .map {
+            val rds = it.optJSONObject("rds")
+            Level(it.optString("node_id"), it.optDouble("level_dbfs"), rds?.optString("pi").orEmpty().take(4), rds?.optString("ps").orEmpty().take(8))
+        }
     return Summary(all.count { it.optBoolean("online") }, all.size, levels, chain.optBoolean("simulated"), inbox.list())
 }
