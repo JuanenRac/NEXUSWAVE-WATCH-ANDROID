@@ -3,11 +3,7 @@
 
 package es.electrohobby3d.nexuswave.watch
 
-import android.content.Context
 import android.os.Bundle
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
-import android.util.Base64
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -25,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -48,65 +45,14 @@ import nexuswave.watch.Address
 import nexuswave.watch.Outcome
 import nexuswave.watch.PinnedTransport
 import nexuswave.watch.Problem
-import nexuswave.watch.Sealer
 import nexuswave.watch.ServerClient
 import nexuswave.watch.Summary
 import nexuswave.watch.parseAddress
 import nexuswave.watch.peekFingerprint
 import nexuswave.watch.readableFingerprint
-import java.security.KeyStore
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-private const val KEY_ALIAS = "nexuswave-watch-session"
-
-private fun keystoreKey(): SecretKey {
-    val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-    (store.getKey(KEY_ALIAS, null) as? SecretKey)?.let { return it }
-    val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
-    generator.init(
-        KeyGenParameterSpec.Builder(KEY_ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-            .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-            .build(),
-    )
-    return generator.generateKey()
-}
-
-/**
- * What the watch remembers: the address and the confirmed fingerprint, which are not secret, and the token, only
- * encrypted. The password and the one-time code are never stored.
- */
-private class Store(context: Context) {
-    private val preferences = context.getSharedPreferences("server", Context.MODE_PRIVATE)
-
-    val address: String get() = preferences.getString("address", "").orEmpty()
-    val fingerprint: String get() = preferences.getString("fingerprint", "").orEmpty()
-
-    private fun bound() = "$address|$fingerprint"
-
-    fun trust(address: String, fingerprint: String) {
-        preferences.edit().clear().putString("address", address).putString("fingerprint", fingerprint).apply()
-    }
-
-    fun forget() = preferences.edit().clear().apply()
-
-    fun token(): String? {
-        val text = preferences.getString("token", null) ?: return null
-        return runCatching { Sealer(keystoreKey()).open(Base64.decode(text, Base64.NO_WRAP), bound()) }.getOrNull()
-    }
-
-    fun keep(token: String) {
-        // Without a working Keystore the token is not stored at all: it then lasts as long as the application.
-        runCatching { Base64.encodeToString(Sealer(keystoreKey()).seal(token, bound()), Base64.NO_WRAP) }
-            .onSuccess { preferences.edit().putString("token", it).apply() }
-    }
-
-    fun drop() = preferences.edit().remove("token").apply()
-}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -121,7 +67,8 @@ class MainActivity : ComponentActivity() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Text("NEXUSWAVE", color = Color(0xFF4DA3FF))
-                        App(store)
+                        // A session that arrives from the phone, or is taken back, starts the screen afresh.
+                        key(PhoneChanges.count) { App(store) }
                     }
                 }
             }
@@ -194,13 +141,15 @@ private fun App(store: Store) {
 
     when {
         token != null -> {
+            if (store.phoneIssued != null) Line(stringResource(R.string.from_phone), Color.LightGray)
             summary?.let { SummaryView(it) }
             Action(R.string.refresh) { refresh() }
             Action(R.string.sign_out) {
                 work {
                     val held = token
                     val server = client()
-                    if (held != null && server != null) withContext(Dispatchers.IO) { server.signOut(held) }
+                    // A session of the phone is only forgotten here: ending it on the server would sign the phone out.
+                    if (held != null && server != null && store.phoneIssued == null) withContext(Dispatchers.IO) { server.signOut(held) }
                     store.drop()
                     token = null
                     summary = null

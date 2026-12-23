@@ -4,6 +4,7 @@
 
 ### Added
 
+- Take the session of the phone application: it is kept encrypted with the Android Keystore and erased when the phone signs out. Signing out on the watch does not end the session of the phone. Eight languages and tests. Not tried on real devices.
 - The watch connects to an installed NEXUSWAVE-SERVER (HTTPS, port 18543 by default) and shows the nodes online, the offline ones as alerts and the audio levels of the chain, read only. It signs in with a user and password, with the one-time code when the account has a second factor, or with the read token.
 - The certificate of the server is pinned by its SHA-256 fingerprint, which the watch shows for comparison before anything is sent. The token is stored only encrypted with a key of the Android Keystore; the password and the code are not stored.
 - The new texts are in the eight languages.

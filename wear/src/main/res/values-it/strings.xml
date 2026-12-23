@@ -28,4 +28,5 @@
     <string name="no_data">Ancora nessun dato dei nodi.</string>
     <string name="nodes_online">Nodi in linea: %1$d/%2$d</string>
     <string name="node_offline">%1$s non in linea</string>
+    <string name="from_phone">Sessione dal telefono</string>
 </resources>
