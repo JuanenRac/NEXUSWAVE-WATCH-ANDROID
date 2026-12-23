@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS. The picture is taken again on the emulator, and the architecture figure is redrawn.
+
 ### Added
 
 - Active alarms of the server with their title in the eight languages (the catalogue of NEXUSWAVE-CORE). Operators, technicians and administrators can acknowledge one, after a confirmation; an observer, and whoever reads with the read token, only sees them.

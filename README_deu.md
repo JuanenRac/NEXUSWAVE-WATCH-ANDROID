@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Stand:** Version 0.0.1 ist ein Grundgerüst. Vorhanden ist eine minimale Struktur mit ihren Tests; die unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.
+**Stand:** Version 0.0.1. Über das Grundgerüst hinaus gibt es erste funktionierende Teile, nur mit automatischen Tests am PC erprobt; die übrigen unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.
 
 ## Überblick
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Ein minimaler Begleiter der Android-App: Zustand und Alarme am Handgelenk. Heute gibt es einen Meldungseingang und einen ersten Bildschirm; auf einer Uhr lief er noch nie.
+Ein minimaler Begleiter der Android-App: Zustand und Alarme am Handgelenk. Heute verbindet er sich über HTTPS mit einem installierten NEXUSWAVE-SERVER, mit einem Zertifikat-Fingerabdruck, den die Person bestätigt. Er zeigt die erreichbaren Knoten, die nicht erreichbaren als Meldungen, die Audiopegel und RDS-Namen, die aktiven Alarme sowie die Haupt- und Reservekette; Bediener, Techniker oder Administrator können einen Alarm nach einer Bestätigung quittieren. Er sendet keine Befehle an Knoten oder Ketten. Er meldet sich mit Benutzer und Passwort (mit Einmalcode, falls verlangt) oder einem Zugriffstoken an oder übernimmt die von der Telefon-App übergebene Sitzung. Auf einer Uhr lief er noch nie.
 
 ## Bildschirmfotos
 
@@ -53,8 +53,8 @@ Ein minimaler Begleiter der Android-App: Zustand und Alarme am Handgelenk. Heute
 
 | Bereich | Stand | Bedeutung |
 |---|---|---|
-| Software | 🟠 | Minimales Grundgerüst; die geplanten Funktionen fehlen. |
-| Tests | 🟠 | Die Tests decken nur das Grundgerüst ab. |
+| Software | 🟠 | Teilweise geschrieben: die ersten Teile sind da; die übrigen geplanten Funktionen fehlen. |
+| Tests | 🟠 | Automatische Tests am PC mit erfundenen Daten; keine echten Geräte. |
 | Hardware | 🔴 | Nichts lief auf echter Hardware. |
 | Dokumentation | 🟠 | Acht README und erste Notizen; wächst mit dem Code. |
 
