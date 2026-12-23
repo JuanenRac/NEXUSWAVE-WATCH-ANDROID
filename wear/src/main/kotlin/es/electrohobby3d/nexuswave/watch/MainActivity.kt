@@ -19,6 +19,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -26,6 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -39,14 +41,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Button
+import androidx.wear.compose.material3.ColorScheme
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import nexuswave.watch.Address
+import nexuswave.watch.Alarm
+import nexuswave.watch.AlarmCatalogue
 import nexuswave.watch.Outcome
 import nexuswave.watch.PinnedTransport
 import nexuswave.watch.Problem
 import nexuswave.watch.ServerClient
 import nexuswave.watch.Summary
+import nexuswave.watch.WatchThemes
+import nexuswave.watch.mayAcknowledge
 import nexuswave.watch.parseAddress
 import nexuswave.watch.peekFingerprint
 import nexuswave.watch.readableFingerprint
@@ -54,21 +61,54 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/** The colours of the chosen theme. */
+internal class Look(val bg: Color, val text: Color, val muted: Color, val accent: Color, val onAccent: Color, val warn: Color, val error: Color)
+
+internal val LocalLook = staticCompositionLocalOf<Look> { error("no theme") }
+
+private fun themeName(id: String): Int = when (id) {
+    "silver" -> R.string.theme_silver
+    "ocean" -> R.string.theme_ocean
+    "forest" -> R.string.theme_forest
+    "amber" -> R.string.theme_amber
+    "violet" -> R.string.theme_violet
+    "ruby" -> R.string.theme_ruby
+    "graphite" -> R.string.theme_graphite
+    "contrast-dark" -> R.string.theme_contrast
+    else -> R.string.theme_nexuswave
+}
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val store = Store(applicationContext)
         setContent {
-            MaterialTheme {
-                Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
-                    Column(
-                        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 40.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text("NEXUSWAVE", color = Color(0xFF4DA3FF))
-                        // A session that arrives from the phone, or is taken back, starts the screen afresh.
-                        key(PhoneChanges.count) { App(store) }
+            var chosen by remember { mutableStateOf(store.theme) }
+            val theme = WatchThemes.resolve(chosen)
+            val look = Look(Color(theme.bg), Color(theme.text), Color(theme.muted), Color(theme.accent), Color(theme.onAccent), Color(theme.warn), Color(theme.error))
+            val colors = ColorScheme(
+                primary = look.accent, onPrimary = look.onAccent, background = look.bg, onBackground = look.text, onSurface = look.text, error = look.error,
+            )
+            MaterialTheme(colorScheme = colors) {
+                CompositionLocalProvider(LocalLook provides look) {
+                    Box(modifier = Modifier.fillMaxSize().background(look.bg)) {
+                        Column(
+                            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 40.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Text("NEXUSWAVE", color = look.accent)
+                            // A session that arrives from the phone, or is taken back, starts the screen afresh.
+                            key(PhoneChanges.count) { App(store) }
+                            val name = stringResource(themeName(theme.id))
+                            Button(
+                                onClick = {
+                                    chosen = WatchThemes.next(theme.id).id
+                                    store.theme = chosen
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) { Text(stringResource(R.string.theme, name), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center) }
+                        }
                     }
                 }
             }
@@ -90,6 +130,8 @@ private fun App(store: Store) {
     var summary by remember { mutableStateOf<Summary?>(null) }
     var problem by remember { mutableStateOf<Problem?>(null) }
     var busy by remember { mutableStateOf(false) }
+    var role by remember(token) { mutableStateOf<String?>(null) }
+    var asking by remember(token) { mutableStateOf<Alarm?>(null) }
 
     fun client(): ServerClient? = parseAddress(address)?.let { ServerClient(PinnedTransport(it, fingerprint)) }
 
@@ -106,11 +148,15 @@ private fun App(store: Store) {
         }
     }
 
-    fun refresh() = work {
-        val held = token ?: return@work
-        val server = client() ?: return@work
+    suspend fun reload() {
+        val held = token ?: return
+        val server = client() ?: return
         when (val result = withContext(Dispatchers.IO) { server.read(held) }) {
-            is Outcome.Ok -> summary = result.value
+            is Outcome.Ok -> {
+                summary = result.value
+                // A read token has no account to ask about.
+                role = if (store.isAccount) withContext(Dispatchers.IO) { server.role(held) } else null
+            }
             is Outcome.Failed -> {
                 problem = result.problem
                 // Old figures are not left on the screen as if they were current.
@@ -121,6 +167,16 @@ private fun App(store: Store) {
                 }
             }
         }
+    }
+
+    fun refresh() = work { reload() }
+
+    fun acknowledge(alarm: Alarm) = work {
+        val held = token ?: return@work
+        val server = client() ?: return@work
+        val result = withContext(Dispatchers.IO) { server.acknowledge(held, alarm) }
+        reload()
+        if (result is Outcome.Failed) problem = result.problem
     }
 
     fun forget() {
@@ -136,13 +192,26 @@ private fun App(store: Store) {
 
     LaunchedEffect(token) { if (token != null) refresh() }
 
-    problem?.let { Line(stringResource(messageOf(it)), Color(0xFFFFB300)) }
+    val look = LocalLook.current
+    problem?.let { Line(stringResource(messageOf(it)), look.warn) }
     if (busy) Line(stringResource(R.string.working))
 
     when {
         token != null -> {
-            if (store.phoneIssued != null) Line(stringResource(R.string.from_phone), Color.LightGray)
-            summary?.let { SummaryView(it) }
+            if (store.phoneIssued != null) Line(stringResource(R.string.from_phone), look.muted)
+            val pending = asking
+            if (pending != null) {
+                val title = AlarmCatalogue.title(pending.code, stringResource(R.string.catalogue_language))
+                Line(stringResource(R.string.acknowledge_confirm, title, pending.node))
+                Action(R.string.confirm) {
+                    asking = null
+                    acknowledge(pending)
+                }
+                Action(R.string.cancel) { asking = null }
+                return
+            }
+            val acknowledging: ((Alarm) -> Unit)? = if (mayAcknowledge(role)) ({ alarm: Alarm -> asking = alarm }) else null
+            summary?.let { SummaryView(it, acknowledging) }
             Action(R.string.refresh) { refresh() }
             Action(R.string.sign_out) {
                 work {
@@ -174,7 +243,7 @@ private fun App(store: Store) {
                 }
             } else {
                 Line(stringResource(R.string.certificate_compare))
-                Text(readableFingerprint(shown.second), color = Color.White, fontSize = 12.sp, textAlign = TextAlign.Center)
+                Text(readableFingerprint(shown.second), color = look.text, fontSize = 12.sp, textAlign = TextAlign.Center)
                 Action(R.string.certificate_matches) {
                     store.trust(address.trim(), shown.second)
                     fingerprint = shown.second
@@ -193,7 +262,7 @@ private fun App(store: Store) {
                     val server = client() ?: return@work
                     when (val result = withContext(Dispatchers.IO) { server.signIn(user, secret, code) }) {
                         is Outcome.Ok -> {
-                            store.keep(result.value)
+                            store.keep(result.value, user.isNotBlank())
                             secret = ""
                             needsCode = false
                             token = result.value
@@ -223,15 +292,16 @@ private fun messageOf(problem: Problem): Int = when (problem) {
     Problem.TOO_MANY -> R.string.error_too_many
     Problem.SIGNED_OUT -> R.string.error_signed_out
     Problem.FORBIDDEN -> R.string.error_forbidden
+    Problem.ALARM_GONE -> R.string.error_alarm_gone
 }
 
 @Composable
-internal fun Line(text: String, color: Color = Color.White) {
+internal fun Line(text: String, color: Color = LocalLook.current.text) {
     Text(text, color = color, textAlign = TextAlign.Center)
 }
 
 @Composable
-private fun Action(label: Int, onClick: () -> Unit) {
+internal fun Action(label: Int, onClick: () -> Unit) {
     Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(label), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
     }
@@ -239,15 +309,16 @@ private fun Action(label: Int, onClick: () -> Unit) {
 
 @Composable
 private fun Field(label: Int, value: String, keyboard: KeyboardType, hidden: Boolean = false, onChange: (String) -> Unit) {
-    Line(stringResource(label), Color.LightGray)
+    val look = LocalLook.current
+    Line(stringResource(label), look.muted)
     BasicTextField(
         value = value,
         onValueChange = onChange,
         singleLine = true,
-        textStyle = TextStyle(color = Color.White, fontSize = 14.sp, textAlign = TextAlign.Center),
-        cursorBrush = SolidColor(Color.White),
+        textStyle = TextStyle(color = look.text, fontSize = 14.sp, textAlign = TextAlign.Center),
+        cursorBrush = SolidColor(look.text),
         keyboardOptions = KeyboardOptions(keyboardType = keyboard, autoCorrectEnabled = false),
         visualTransformation = if (hidden) PasswordVisualTransformation() else VisualTransformation.None,
-        modifier = Modifier.fillMaxWidth().border(1.dp, Color.Gray).padding(8.dp),
+        modifier = Modifier.fillMaxWidth().border(1.dp, look.muted).padding(8.dp),
     )
 }

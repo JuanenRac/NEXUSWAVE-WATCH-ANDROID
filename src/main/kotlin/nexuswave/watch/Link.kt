@@ -24,7 +24,8 @@ import javax.net.ssl.X509TrustManager
 const val DEFAULT_PORT = 18543
 
 private const val TIMEOUT_MS = 5_000
-private const val BODY_MAX = 65_536
+// The alarms answer carries their history too.
+private const val BODY_MAX = 524_288
 
 data class Address(val host: String, val port: Int) {
     fun url(route: String): String = "https://$host:$port$route"
@@ -190,7 +191,7 @@ class Sealer(private val key: SecretKey) {
 
 /** Why something did not work. */
 enum class Problem {
-    ADDRESS, UNREACHABLE, CERTIFICATE, NOT_THIS_SERVER, CREDENTIALS, CODE_REQUIRED, BAD_CODE, TOO_MANY, SIGNED_OUT, FORBIDDEN
+    ADDRESS, UNREACHABLE, CERTIFICATE, NOT_THIS_SERVER, CREDENTIALS, CODE_REQUIRED, BAD_CODE, TOO_MANY, SIGNED_OUT, FORBIDDEN, ALARM_GONE
 }
 
 sealed interface Outcome<out T> {
