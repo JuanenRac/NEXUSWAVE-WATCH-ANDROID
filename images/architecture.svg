@@ -11,7 +11,7 @@
 <rect x="440" y="178.0" width="320" height="42" rx="8" fill="#0A2A5E"/>
 <text x="600" y="205.0" text-anchor="middle" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="500" fill="#E2E8F0">Watch screen</text>
 <rect x="40" y="142.0" width="300" height="56" rx="10" fill="#05132E" stroke="#94A3B8"/>
-<text x="190" y="176.0" text-anchor="middle" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="500" fill="#F8FAFC">Phone app</text>
+<text x="190" y="176.0" text-anchor="middle" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="500" fill="#F8FAFC">NEXUSWAVE server</text>
 <path class="flow" d="M 340 170.0 C 375 170.0, 375 170.0, 410 170.0" fill="none" stroke="#38BDF8" stroke-width="2"/>
 <rect x="860" y="142.0" width="300" height="56" rx="10" fill="#05132E" stroke="#94A3B8"/>
 <text x="1010" y="176.0" text-anchor="middle" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="500" fill="#F8FAFC">Wearer</text>

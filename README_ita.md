@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**A che punto è:** la versione 0.0.1 è uno scheletro. Esiste una struttura minima con i suoi test; le funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.
+**A che punto è:** versione 0.0.1. Oltre allo scheletro ci sono i primi pezzi funzionanti, provati solo con test automatici su PC; le altre funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.
 
 ## Panoramica
 
 NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.
 
-Un compagno minimale dell'app Android: stato e allarmi al polso. Oggi conserva una casella di avvisi e mostra una prima schermata; non ha mai funzionato su un orologio.
+Un compagno minimale dell'app Android: stato e allarmi al polso. Oggi si collega in HTTPS a un NEXUSWAVE-SERVER installato, con un'impronta del certificato che la persona conferma. Mostra i nodi in linea, quelli non in linea come avvisi, i livelli audio e i nomi RDS, gli allarmi attivi e le catene principale e di riserva; un operatore, tecnico o amministratore può riconoscere un allarme dopo una conferma. Non invia comandi a nodi né a catene. Accede con utente e password (con il codice monouso se richiesto) o con un token di accesso, oppure prende la sessione passata dall'app del telefono. Non ha mai funzionato su un orologio.
 
 ## Schermate
 
@@ -53,8 +53,8 @@ Un compagno minimale dell'app Android: stato e allarmi al polso. Oggi conserva u
 
 | Area | Stato | Cosa significa |
 |---|---|---|
-| Software | 🟠 | Scheletro minimo; le funzioni previste non sono scritte. |
-| Test | 🟠 | I test coprono solo lo scheletro. |
+| Software | 🟠 | Scritto in parte: esistono i primi pezzi; le altre funzioni previste non sono scritte. |
+| Test | 🟠 | Test automatici su PC con dati inventati; nessun apparecchio reale. |
 | Hardware | 🔴 | Nulla è stato eseguito su hardware reale. |
 | Documentazione | 🟠 | Otto README e prime note; crescerà con il codice. |
 

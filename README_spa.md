@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Dónde está:** la versión 0.0.1 es un esqueleto. Lo que existe es una estructura mínima con sus pruebas; las funciones descritas abajo están previstas. Nada se ha probado en hardware real.
+**Dónde está:** versión 0.0.1. Además del esqueleto hay unas primeras piezas que funcionan, probadas solo con pruebas automáticas en un PC; el resto de las funciones de abajo están previstas. Nada se ha probado en hardware real.
 
 ## Resumen
 
 NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para generar, procesar, distribuir, supervisar y controlar radiodifusión FM analógica. Trabaja con MPX en banda base; no genera ni amplifica RF.
 
-Un acompañante mínimo de la app Android: el estado y las alarmas en la muñeca. Hoy guarda una bandeja de avisos y muestra una primera pantalla; nunca ha funcionado en un reloj.
+Un acompañante mínimo de la app Android: el estado y las alarmas en la muñeca. Hoy se conecta a un NEXUSWAVE-SERVER instalado por HTTPS, con una huella de certificado que la persona confirma. Muestra los nodos conectados, los desconectados como avisos, los niveles de audio y los nombres RDS, las alarmas activas y las cadenas principal y de reserva; un operador, técnico o administrador puede reconocer una alarma tras una confirmación. No envía órdenes a nodos ni a cadenas. Inicia sesión con usuario y contraseña (con el código de un solo uso si se pide) o con un token de acceso, o toma la sesión que le pasa la app del móvil. Nunca ha funcionado en un reloj.
 
 ## Capturas de pantalla
 
@@ -53,8 +53,8 @@ Un acompañante mínimo de la app Android: el estado y las alarmas en la muñeca
 
 | Área | Estado | Qué significa aquí |
 |---|---|---|
-| Software | 🟠 | Esqueleto mínimo; las funciones previstas no están escritas. |
-| Pruebas | 🟠 | Las pruebas cubren solo el esqueleto. |
+| Software | 🟠 | Escrito en parte: existen las primeras piezas; el resto de las funciones previstas no está escrito. |
+| Pruebas | 🟠 | Pruebas automáticas en un PC con datos inventados; sin equipos reales. |
 | Hardware | 🔴 | Nada ha funcionado en hardware real. |
 | Documentación | 🟠 | Ocho README y primeras notas; crecerá con el código. |
 
