@@ -30,12 +30,15 @@ Tried only with unit tests and a build: not with a real phone and watch.
 
 ## What it shows
 
-How many nodes are online, the offline ones as alerts, and the audio level of each node of the chain. Besides signing in and out, every request is a read: no order is sent. It reads when it is opened and when Refresh is pressed.
+How many nodes are online, the offline ones as alerts, and the audio level of each node of the chain. It also shows the active alarms and the main and backup chains. Besides signing in and out, the only request that changes anything acknowledges an alarm, after a confirmation and only for an operator, technician or administrator. It sends no order to a node or a chain, so it cannot switch RF on. It reads when it is opened, when Refresh is pressed and after acknowledging.
 
 | Request | Use |
 |---|---|
 | `POST /api/v1/login`, `POST /api/v1/logout` | sign in and out |
 | `GET /api/v1/info` | check a read token |
 | `GET /api/v1/nodes`, `GET /api/v1/chain` | the summary |
+| `GET /api/v1/alarms`, `GET /api/v1/redundancy` | alarms and chains; a server without them is shown without them |
+| `GET /api/v1/me` | the role of the account (not asked with a read token) |
+| `POST /api/v1/alarms/acknowledge` | acknowledge an alarm |
 
 Tried only against test doubles and a local test server: not against an installed server, not on a watch.

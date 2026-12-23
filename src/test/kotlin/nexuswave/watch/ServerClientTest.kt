@@ -54,7 +54,7 @@ class ServerClientTest {
         assertEquals(listOf(Level("a", -18.5)), summary.levels)
         assertTrue(summary.simulated)
         assertEquals(listOf("b"), summary.alerts.map { it.id })
-        assertEquals(listOf("GET /api/v1/nodes tok ", "GET /api/v1/chain tok "), sent)
+        assertEquals(listOf("nodes", "chain", "alarms", "redundancy").map { "GET /api/v1/$it tok " }, sent)
     }
 
     @Test
