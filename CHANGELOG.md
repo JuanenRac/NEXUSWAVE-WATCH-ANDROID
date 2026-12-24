@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
+
 ## [0.0.1] - Alarms, chains, RDS and themes on the watch
 
 - README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS. The picture is taken again on the emulator, and the architecture figure is redrawn.
