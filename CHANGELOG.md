@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Workflow `Release APK starts` (`.github/workflows/release-smoke.yml`, with `tools/release_smoke.sh`): builds the release APK, signs it with a throwaway key made in the run, starts it twice in an emulator and fails when the app closes. It runs on pull requests that change the app or its build, and by hand. No release key is in it.
+
 ## [0.0.1] - Alarms, chains, RDS and themes on the watch
 
 - README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS. The picture is taken again on the emulator, and the architecture figure is redrawn.
