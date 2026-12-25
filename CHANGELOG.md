@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.2] - More tests and a check that the release APK starts
+
 - More tests: handoff messages, sealed tokens and server answers that arrive cut or changed.
 - CI: a push starts the workflows only on `main`, so a pull request is no longer checked twice.
 - CodeQL workflow: newer pinned version of the CodeQL action.
