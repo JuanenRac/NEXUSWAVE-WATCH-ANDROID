@@ -59,4 +59,6 @@
     <string name="theme_ruby">ルビー</string>
     <string name="theme_graphite">グラファイト</string>
     <string name="theme_contrast">ハイコントラスト</string>
+    <string name="show_secret">入力を表示</string>
+    <string name="hide_secret">入力を隠す</string>
 </resources>

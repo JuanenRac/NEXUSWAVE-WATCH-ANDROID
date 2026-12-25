@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The password or token of the sign-in has an eye that shows what is typed and hides it again.
+
 ## [0.0.2] - More tests and a check that the release APK starts
 
 - More tests: handoff messages, sealed tokens and server answers that arrive cut or changed.

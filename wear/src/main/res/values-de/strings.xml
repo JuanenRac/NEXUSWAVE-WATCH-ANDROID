@@ -59,4 +59,6 @@
     <string name="theme_ruby">Rubin</string>
     <string name="theme_graphite">Graphit</string>
     <string name="theme_contrast">Hoher Kontrast</string>
+    <string name="show_secret">Eingabe anzeigen</string>
+    <string name="hide_secret">Eingabe verbergen</string>
 </resources>
