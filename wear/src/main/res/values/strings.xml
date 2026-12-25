@@ -60,4 +60,6 @@
     <string name="theme_ruby">Ruby</string>
     <string name="theme_graphite">Graphite</string>
     <string name="theme_contrast">High contrast</string>
+    <string name="show_secret">Show what is typed</string>
+    <string name="hide_secret">Hide what is typed</string>
 </resources>

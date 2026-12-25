@@ -59,4 +59,6 @@
     <string name="theme_ruby">Rubi</string>
     <string name="theme_graphite">Grafite</string>
     <string name="theme_contrast">Alto contraste</string>
+    <string name="show_secret">Mostrar o que foi escrito</string>
+    <string name="hide_secret">Ocultar o que foi escrito</string>
 </resources>

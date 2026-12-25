@@ -59,4 +59,6 @@
     <string name="theme_ruby">Rubino</string>
     <string name="theme_graphite">Grafite</string>
     <string name="theme_contrast">Contrasto elevato</string>
+    <string name="show_secret">Mostra il testo</string>
+    <string name="hide_secret">Nascondi il testo</string>
 </resources>

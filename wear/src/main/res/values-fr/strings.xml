@@ -59,4 +59,6 @@
     <string name="theme_ruby">Rubis</string>
     <string name="theme_graphite">Graphite</string>
     <string name="theme_contrast">Contraste élevé</string>
+    <string name="show_secret">Afficher la saisie</string>
+    <string name="hide_secret">Masquer la saisie</string>
 </resources>
