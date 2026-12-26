@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Shared project tool: `ctest` runs with `--no-tests=error`, so a test build that registers no test fails instead of passing.
+- The changelog is no longer merged with `merge=union`, which left entries repeated or in the wrong section.
 - The password or token of the sign-in has an eye that shows what is typed and hides it again.
 
 ## [0.0.2] - More tests and a check that the release APK starts
