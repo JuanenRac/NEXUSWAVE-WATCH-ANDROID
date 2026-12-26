@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "ecosystem": "NEXUSWAVE",
   "name": "NEXUSWAVE-WATCH-ANDROID",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "role": "State and alarms on a Wear OS watch",
   "stack": "Kotlin + Wear OS",
   "technologies": [
@@ -16,7 +16,7 @@
   "hardware_bound": false,
   "family": "Clients",
   "parent": "NEXUSWAVE-ANDROID",
-  "native_version": "0.0.2",
+  "native_version": "0.0.3",
   "build": "gradlew test; gradlew -PnexuswaveWear :wear:assembleDebug",
   "notes": "Wear OS companion that reads nodes, audio, alarms and chains from the server over HTTPS with a confirmed certificate and acknowledges alarms when the role allows; it sends no order to a node. Tried only against test doubles and a local test server. Nothing has been tried on real hardware."
 }
