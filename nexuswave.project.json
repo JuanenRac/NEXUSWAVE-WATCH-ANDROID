@@ -11,8 +11,8 @@
     "Gradle"
   ],
   "deployment_target": "Wear OS 3 or newer",
-  "maturity": "scaffolding",
-  "evidence": "none",
+  "maturity": "functional",
+  "evidence": "simulator",
   "hardware_bound": false,
   "family": "Clients",
   "parent": "NEXUSWAVE-ANDROID",
